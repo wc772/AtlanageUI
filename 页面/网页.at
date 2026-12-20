@@ -1,0 +1,49 @@
+声明 网址区间(s){
+    设 spans=[]; 设 n=s.长度();
+    如果(!s.包含("://") && !s.小写().包含("www.")){ 返回值 spans; };
+    设 lower=s.小写(); 设 j=0;
+    假如(j<n){
+        设 skip=0; 设 c=取字(lower,j);
+        如果(c=="h" && 片(lower,j,较小(j+8,n))=="https://"){ skip=8; }
+        又如果(c=="h" && 片(lower,j,较小(j+7,n))=="http://"){ skip=7; }
+        又如果(c=="w" && 片(lower,j,较小(j+4,n))=="www."){ skip=4; };
+        如果(skip==0 || (j>0 && "abcdefghijklmnopqrstuvwxyz0123456789_".包含(取字(lower,j-1)))){ j++; 继续; };
+        设 a=j; j=j+skip; 设 par=0;
+        假如(j<n){
+            设 ch=取字(s,j);
+            如果(" \t\r\n<>\"'`\\【】（）“”‘’，。！？；、：".包含(ch)){ 跳出; };
+            如果(ch=="("){ par++; }; 如果(ch==")"){ 如果(par==0){ 跳出; }; par--; };
+            j++;
+        };
+        设 b=j; 假如(b>a+skip && ".,!?;:]}".包含(取字(s,b-1))){ b--; };
+        如果(b<=a+skip || "/?#".包含(取字(s,a+skip))){ 继续; };
+        设 href=片(s,a,b); 如果(skip==4){ href="https://"+href; };
+        spans.添加([a,b,href]);
+    }; 返回值 spans;
+};
+声明 打开网页(s){
+    设 a=网址区间(s);
+    如果(a.个数()!=1 || a[0][2]!=s){ 返回值 0; };
+    设 url=宽串(s); 设 verb=宽串("open");
+    设 rc=系统.调用C(系统.获取函数("shell32.dll","ShellExecuteW"),"p,p,p,p,p,i32->i64",UI句柄(UI主窗),verb,url,0,0,1);
+    释放(url); 释放(verb);
+    如果(rc<=32){ 提示条("无法打开默认浏览器"); 返回值 0; };
+    返回值 1;
+};
+声明 网页字(s,href,x,y,w,h,号){
+    设 i=色值(0x56ABFF); 如果(主题浅){ i=色值(0x005FCC); };
+    文(s,x,y,w+3,h,i,号,400,0,"链接斜体"); 区(x,y,w,h,"网页",href);
+    设 alpha=亮度("网页",href); 如果(alpha>0){ 面(x,y+h-3,w,1,i,0,-1,alpha*210/1000); };
+};
+声明 链接行(s,x,y,w,h,c,号){
+    设 spans=网址区间(s);
+    如果(spans.个数()==0){ 文(s,x,y,w,h,c,号,400,0,"Consolas"); 返回值 0; };
+    裁(x,y,w,h); 设 at=0; 设 dx=x;
+    循环(设 j=0;j<spans.个数();j++){
+        设 link=spans[j]; 设 prefix=片(s,at,link[0]); 设 text=片(s,link[0],link[1]);
+        设 pw=字距(prefix,prefix.长度())*号/码字号; 设 tw=字距(text,text.长度())*号/码字号;
+        文(prefix,dx,y,pw+2,h,c,号,400,0,"Consolas"); dx=dx+pw;
+        网页字(text,link[2],dx,y,tw,h,号); dx=dx+tw; at=link[1];
+    };
+    文(尾(s,at),dx,y,x+w-dx,h,c,号,400,0,"Consolas"); 放裁();
+};

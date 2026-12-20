@@ -1,0 +1,11 @@
+{
+  "name": "Atlanage UI",
+  "entry": "main.at",
+  "version": "1.0.0.0",
+  "subsystem": "gui",
+  "output": "Atlanage UI.exe",
+  "icon": "../示例/AUI3/工作台/AUI.ico",
+  "fonts": [
+    {"file": "../third_party/fonts/NotoSansSC-Regular.otf", "family": "Noto Sans SC"}
+  ]
+}

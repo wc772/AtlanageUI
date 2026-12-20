@@ -1,6 +1,7 @@
 {
   "name": "Atlanage UI",
   "entry": "main.at",
+  "preview": "aide",
   "version": "1.0.0.0",
   "subsystem": "gui",
   "output": "Atlanage UI.exe",

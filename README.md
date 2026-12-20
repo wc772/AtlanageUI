@@ -58,6 +58,12 @@ IDE 模式下，新文件默认无后缀，保存在所选目录或当前文件�
 
 「设置」控制编辑器背景、玻璃材质和动效。「＋ 控件」向项目添加玻璃卡片、按钮或开关，并补入 `标准库/AUI3/液态玻璃.at` 引用。
 
+## 预览 AIDE
+
+打开本仓库的源码目录，选中 `main.at`。设计器先显示已安装版本的界面。修改源码后，点击画布下方的「编译预览」。AIDE 会保存项目，在独立进程中编译并绘制一帧。取消或编译失败时保留上一次的画面，编译错误显示在终端。
+
+运行预览只显示画面。普通 AUI3 项目仍可直接拖动控件。入口通过 `引用.文件` 引用页面时，设计器优先显示未保存的页面内容。
+
 ## 媒体预览
 
 图片和视频使用只读标签。空格播放或暂停，左右方向键跳转 5 秒。播放速度为 0.5、1、1.25、1.5、2、5、10 或 15 倍。预览每边上限 4096 像素，视频最高 30 帧/秒。切换标签时停止播放。
@@ -76,12 +82,14 @@ Copy-Item .\atl_aui3_backends.dll .\AtlanageUI\
 
 ## 测试
 
-`--windows` 检查窗口与浮窗，`--ide` 检查文件和断点，`--build` 检查构建与调试，`--workspace` 检查项目、终端和媒体预览。视频路径可省略。
+`--windows` 检查窗口与浮窗，`--ide` 检查文件和断点，`--build` 检查构建与调试，`--workspace` 检查项目、终端和媒体预览。视频路径可省略。`--preview-test` 检查运行预览，`--memory` 测量连续重绘和重复解析的私有内存增量。
 
 ```powershell
 .\AT-V2.exe -exe AtlanageUI/自检.at atl_aui3.obj -cui '-out=AtlanageUI/suite.exe'
 .\AtlanageUI\suite.exe --windows
 .\AtlanageUI\suite.exe --ide
 .\AtlanageUI\suite.exe --build
+.\AtlanageUI\suite.exe --preview-test
+.\AtlanageUI\suite.exe --memory
 .\AtlanageUI\suite.exe --workspace 'D:\示例视频.mp4'
 ```

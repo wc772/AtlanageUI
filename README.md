@@ -4,7 +4,7 @@ Windows x64 编辑器，基于 Atlanage 和 AUI3。支持源码编辑、界面�
 
 ## 启动
 
-打开 [发布包](发布包/)，双击 [启动IDE.cmd](发布包/启动IDE.cmd)。按 `Ctrl+Shift+O` 打开 `AtlanageUI\起步项目`，切到 `main.at`，按 `F5` 运行。
+从 [Releases](https://github.com/wc772/AtlanageUI/releases/latest) 下载 `AIDE-Windows-x64.zip`。解压后双击 `启动IDE.cmd`。按 `Ctrl+Shift+O` 打开 `AtlanageUI\起步项目`，切到 `main.at`，按 `F5` 运行。
 
 `AtlanageUI\Atlanage UI.exe` 接受项目目录、源码或媒体文件路径。无参数时打开空工作区，恢复上次的模式、布局和外观。`--snapshot` 使用起步项目生成离线截图。
 
@@ -66,7 +66,7 @@ IDE 模式下，新文件默认无后缀，保存在所选目录或当前文件�
 
 ## 从源码构建
 
-将编译器发布包解压到独立目录，在其中新建 `AtlanageUI`。复制本项目的 `.at`、`AtlanageUI.json`、PNG 图片及 `窗口`、`页面`、`起步项目` 到 `AtlanageUI`。在 `AT-V2.exe` 所在目录执行：
+将[编译器发布包](https://github.com/wc772/atlanage/releases/latest)解压到独立目录，在其中新建 `AtlanageUI`。复制本项目的 `.at`、`AtlanageUI.json`、PNG 图片及 `窗口`、`页面`、`起步项目` 到 `AtlanageUI`。在 `AT-V2.exe` 所在目录执行：
 
 ```powershell
 .\AT-V2.exe -exe AtlanageUI/main.at atl_aui3.obj -gui '-out=AtlanageUI/Atlanage UI.exe'

@@ -9,11 +9,6 @@ __pycache__/
 /.atlui-prev-*.exe
 *.obj
 
-!/发布包/AT-V2.exe
-!/发布包/atl_a3_font.obj
-!/发布包/atl_aui3.obj
-!/发布包/atl_aui3_backends.dll
-!/发布包/atl_rt.obj
-!/发布包/AtlanageUI/atl_aui3_backends.dll
-!/发布包/AtlanageUI/Atlanage UI.exe
-!/发布包/AtlanageUI/suite.exe
+/发布包/
+/发布包.zip
+/AIDE-Windows-x64.zip

@@ -1,7 +1,0 @@
-{
-  "name": "初见 Atlanage",
-  "version": "1.0.0.0",
-  "entry": "main.at",
-  "output": "build/Hello.exe",
-  "subsystem": "gui"
-}
